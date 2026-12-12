@@ -1,0 +1,21 @@
+# Secret keys & Environment variables
+.env
+*.env
+
+# Python & Virtual Environment
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Local Database & Uploaded Media
+db.sqlite3
+media/
+staticfiles/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
