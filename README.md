@@ -31,6 +31,15 @@
 
 ---
 
+
+---
+
+## Engineering Challenges & Solutions
+
+- **Preventing Invalid Uploads & AI Hallucinations:** Running RAG directly on unverified user uploads wastes API tokens and produces unreliable outputs. To solve this, a lightweight LLM gatekeeper validates whether uploaded PDFs are genuine policies or contracts before indexing. Retrieval accuracy is enforced via hybrid search, RRF fusion, reranking, and strict prompt grounding tied to PyMuPDF page metadata.
+- **Non-Blocking PDF Processing Under 512 MB RAM:** Parsing PDFs, generating embeddings, and running LLM audits synchronously caused HTTP timeouts, while default multi-process Celery (`prefork`) and Gunicorn workers triggered `SIGKILL` out-of-memory crashes on Render's 512 MB tier. Moving audits to an async Celery + Upstash Redis queue and tuning execution (`--pool=solo --without-gossip --without-mingle --without-heartbeat` alongside `--workers 1 --threads 2`) resolved both timeouts and OOM crashes.
+- **Multi-Tenant Data Isolation:** To ensure organizations cannot access each other's policies or audit history, all user, document, and audit models are strictly scoped to `CompanyDetails` via UUID foreign keys and enforced at the API permission layer.
+
 ## Tech Stack
 
 - **Backend:** Python, Django, Django REST Framework (DRF)
